@@ -1,7 +1,35 @@
- @tailwind base;
- @tailwind components;
- @tailwind utilities;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
- body {
-   font-family: 'Inter', sans-serif;
- }
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* === Animated background effect (no fade out, just gentle pan) === */
+@keyframes bgPan {
+  0% {
+    background-position: 50% 50%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1; /* fade in once */
+  }
+  50% {
+    background-position: 55% 45%;
+    opacity: 1;
+  }
+  100% {
+    background-position: 45% 55%;
+    opacity: 1;
+  }
+}
+
+.bg-animate {
+  animation: bgPan 60s ease-in-out infinite; /* no alternate */
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  opacity: 1 !important;
+}
+

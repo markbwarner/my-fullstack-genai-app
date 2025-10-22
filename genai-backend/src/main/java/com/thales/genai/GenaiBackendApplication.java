@@ -1,4 +1,4 @@
-package com.thales.genai.controller; // This should be the root package of your project
+package com.thales.genai; // This should be the root package of your project
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -27,6 +27,7 @@ public class GenaiBackendApplication {
         // This static method runs the Spring Boot application.
         // It sets up the Spring application context, performs component scanning,
         // and starts the embedded Tomcat server (since spring-boot-starter-web is included).
+  	    
         SpringApplication.run(GenaiBackendApplication.class, args);
     }
 

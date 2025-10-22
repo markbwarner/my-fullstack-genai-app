@@ -1,6 +1,8 @@
 package com.thales.genai.controller;
 
 
+
+
 import java.io.IOException;
 
 import com.google.gson.Gson;
@@ -28,14 +30,15 @@ import okhttp3.Response;
 public class ThalesRestProtectRevealHelper extends ThalesProtectRevealHelper {
 
 	String crdpip = "yourip";
-
+	String crdpport = "8090";
 	static boolean debug = true;
 
-	public ThalesRestProtectRevealHelper(String crdpip, String metadata, String policyType, boolean showmetadata) {
+	public ThalesRestProtectRevealHelper(String crdpip, String metadata, String policyType, boolean showmetadata, String crdpport) {
 		this.crdpip = crdpip;
 		this.metadata = metadata;
 		this.policyType = policyType;
 		this.showmetadata = showmetadata;
+		this.crdpport = crdpport;
 	}
 
 	public static void main(String[] args) throws Exception {
@@ -45,13 +48,13 @@ public class ThalesRestProtectRevealHelper extends ThalesProtectRevealHelper {
 		String policyType = args[2];
 		String showmetadata = args[3];
 		String crdpuser = args[4];
-
+		String crdpport = args[4];
 		boolean showmetadataparm = true;
 		if (!showmetadata.equalsIgnoreCase("true"))
 			showmetadataparm = false;
 
 		ThalesRestProtectRevealHelper cmresthelper = new ThalesRestProtectRevealHelper(crdpip, metadata, policyType,
-				showmetadataparm);
+				showmetadataparm, crdpport);
 
 		String results = cmresthelper.protectData("Thisisnewdata", "plain-alpha-internal", policyType);
 		cmresthelper.revealUser = crdpuser;
@@ -86,7 +89,7 @@ public class ThalesRestProtectRevealHelper extends ThalesProtectRevealHelper {
 		RequestBody body = RequestBody.create(mediaType, crdpjsonBody);
 
 
-		Request request = new Request.Builder().url("http://" + this.crdpip + ":8090/v1/reveal").method("POST", body)
+		Request request = new Request.Builder().url("http://" + this.crdpip + ":" + crdpport + "/v1/reveal").method("POST", body)
 				.addHeader("Content-Type", "application/json").build();
 		Response response;
 		try {
@@ -142,7 +145,7 @@ public class ThalesRestProtectRevealHelper extends ThalesProtectRevealHelper {
 
 			RequestBody body = RequestBody.create(mediaType, crdpjsonBody);
 
-			Request request = new Request.Builder().url("http://" + this.crdpip + ":8090/v1/protect")
+			Request request = new Request.Builder().url("http://" + this.crdpip +  ":" + crdpport + "/v1/protect")
 					.method("POST", body).addHeader("Content-Type", "application/json").build();
 			Response response;
 			try {
