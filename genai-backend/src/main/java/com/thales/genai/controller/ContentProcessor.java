@@ -95,7 +95,7 @@ public abstract class ContentProcessor  {
 	 * @param tprh An instance of ThalesProtectRevealHelper.
 	 * @return The decrypted string.
 	 */
-	private static String decryptData(String data, String protection_profile, ThalesProtectRevealHelper tprh) {
+	static String decryptData(String data, String protection_profile, ThalesProtectRevealHelper tprh) {
 
 		String policyType = "external";
 
